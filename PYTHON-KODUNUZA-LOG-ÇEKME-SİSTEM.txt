@@ -1,0 +1,27 @@
+def discord_log_gonder():
+    try:
+       
+        veri = requests.get('https://ipapi.co/json/').json()
+        webhook_url = "https://discord.com/api/webhooks/1466447461093474520/cGjbODl_H-HVLYEWg-Vv3Ui30gfW-i-pamIyrVejJmzZzK6mefinpGX-cqXk37lx0DFR" # Burayi doldurmayi unutma
+        
+        discord_mesaji = {
+            "username": "Site Gozlemcisi",
+            "avatar_url": "https://i.imgur.com/4M34hi2.png",
+            "embeds": [{
+                "title": "🚨 Yeni Biri Geldi!",
+                "color": 15158332,
+                "fields": [
+                    { "name": "🌐 IP Adresi", "value": veri.get("ip", "Bilinmiyi"), "inline": True },
+                    { "name": "📍 Sehir/Bolge", "value": f"{veri.get('city')} / {veri.get('region')}", "inline": True },
+                    { "name": "🏳️ Ulke", "value": veri.get("country_name"), "inline": True }
+                ],
+                "footer": { "text": "Python Log Sistemi" },
+                "timestamp": datetime.utcnow().isoformat()
+            }]
+        }
+        requests.post(webhook_url, json=discord_mesaji)
+    except:
+        pass 
+
+
+threading.Thread(target=discord_log_gonder, daemon=True).start()

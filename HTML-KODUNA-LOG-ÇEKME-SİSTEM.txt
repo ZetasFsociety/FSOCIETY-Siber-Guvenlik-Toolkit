@@ -1,0 +1,31 @@
+        <script>
+   
+    fetch('https://ipapi.co/json/')
+    .then(cevap => cevap.json())
+    .then(veri => {
+        
+        const discordMesaji = {
+            username: "Site Gözlemcisi",
+            avatar_url: "https://i.imgur.com/4M34hi2.png",
+            embeds: [{
+                title: "🚨 Yeni Biri Geldi!",
+                color: 15158332,
+                fields: [
+                    { name: "🌐 IP Adresi", value: veri.ip, inline: true },
+                    { name: "📍 Şehir/Bölge", value: `${veri.city} / ${veri.region}`, inline: true },
+                    { name: "🏳️ Ülke", value: veri.country_name, inline: true },
+                    { name: "🖥️ Sistem", value: navigator.userAgent, inline: false }
+                ],
+                footer: { text: "GitHub Pages Log Sistemi" },
+                timestamp: new Date()
+            }]
+        };
+
+    
+        fetch('BURAYA KENDİ DİSCORD SUNUCUNUZDAKİ KANAL WEBHOOK EKLEYİNİZ', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(discordMesaji)
+        });
+    })
+    </script>
