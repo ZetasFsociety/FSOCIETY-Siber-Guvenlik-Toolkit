@@ -73,7 +73,7 @@ XX   MMMMMMM-               ''ddMMMMMMMMMMMMMMdd''               -MMMMMMM   XX
 XX   MMMMMMMM                   '::dddddddd::'                   MMMMMMMM   XX
 XX   MMMMMMMM-                                                  -MMMMMMMM   XX
 XX   MMMMMMMMM                   BIZ FSOCIETY'IZ                MMMMMMMMM   XX
-XX   MMMMMMMMMy                NULL.EXE / MARCUS               yMMMMMMMMM   XX
+XX   MMMMMMMMMy                THEZETAS / MARCUS               yMMMMMMMMM   XX
 XX   MMMMMMMMMMy.                                            .yMMMMMMMMMM   XX
 XX   MMMMMMMMMMMMy.                                        .yMMMMMMMMMMMM   XX
 XX   MMMMMMMMMMMMMMy.                                    .yMMMMMMMMMMMMMM   XX
@@ -1870,3 +1870,4 @@ if __name__ == "__main__":
     toolkit = SiberGuvenlikToolkit()
 
     toolkit.calistir()
+
